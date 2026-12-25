@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Architecture résumé of Anosha Arbab Memon.">
+  <title>CV | Anosha Arbab Memon</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cv { max-width: 860px; padding-block: clamp(32px, 7vw, 88px); }
+    .cv-header { padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
+    .cv h1 { font: 400 clamp(2.65rem, 7vw, 5rem)/1.02 var(--serif); margin: .2em 0; }
+    .cv h2 { font: 400 2.25rem/1.1 var(--serif); margin-bottom: 18px; }
+    .cv section { padding-block: 27px; border-bottom: 1px solid var(--rule); }
+    .cv article + article { margin-top: 21px; }
+    .cv h3 { font-size: 1rem; line-height: 1.4; }
+    .cv-period { color: var(--muted); font-size: .88rem; margin-bottom: 4px; }
+    .cv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    @media print {
+      @page { margin: 15mm; }
+      body { background: white; color: black; font-size: 10pt; }
+      .cv { width: 100%; padding: 0; }
+      .cv h1 { font-size: 32pt; }
+      .cv h2 { font-size: 20pt; }
+      .cv-actions { display: none; }
+      .cv section { padding-block: 13px; }
+      .cv article { break-inside: avoid; }
+      .cv h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell cv">
+    <header class="cv-header">
+      <p class="eyebrow">Curriculum vitae</p>
+      <h1>Anosha Arbab Memon</h1>
+      <p>Architect · Torino, Italy · <a href="mailto:anoshaiqbal216@gmail.com">anoshaiqbal216@gmail.com</a></p>
+      <div class="cv-actions">
+        <a class="button button-quiet" href="index.html">← Portfolio</a>
+        <button class="button button-primary" type="button" onclick="window.print()">Print or save PDF</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <article>
+        <h3>Erasmus Mundus Joint Master in Architectural and Urban Contemporary Heritage</h3>
+        <p class="cv-period">2024–2026 · Spain, Italy, and Lithuania</p>
+        <p>University of the Basque Country, Politecnico di Torino, and Kaunas University of Technology. Fully funded Erasmus Mundus scholarship.</p>
+      </article>
+      <article>
+        <h3>Bachelor of Architecture, Mehran University of Engineering and Technology</h3>
+        <p class="cv-period">2018–2023 · Jamshoro, Pakistan</p>
+        <p>GPA 3.79/4.00, third in the graduating cohort. Thesis on traditional architectural expression in a contemporary hotel in Thatta.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <article>
+        <h3>Junior Architect, SELECT Project</h3>
+        <p class="cv-period">February–August 2024 · Sindh, Pakistan</p>
+        <p>Supported school construction and renovation across 12 districts through site inspections, construction quality reviews, progress documentation, and coordination with engineers and stakeholders.</p>
+      </article>
+      <article>
+        <h3>Heritage Conservation Intern, Endowment Fund Trust</h3>
+        <p class="cv-period">August–October 2023 · Sindh, Pakistan</p>
+        <p>Assessed heritage-site risks and prepared drawings for the rescue excavation at Sehwan Fort.</p>
+      </article>
+      <article>
+        <h3>Historic Building Conservation Intern</h3>
+        <p class="cv-period">June–July 2023 · Karachi, Pakistan</p>
+        <p>Researched Old Town heritage sites and documented the challenges facing historic buildings.</p>
+      </article>
+      <article>
+        <h3>Architectural Design, Planning, and Visualisation Internships</h3>
+        <p class="cv-period">2020–2022 · Karachi and Hyderabad, Pakistan</p>
+        <p>Prepared technical drawings, visited construction sites, explored interior materials, and produced architectural models and visualisations.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="methods-title">
+      <h2 id="methods-title">Methods and tools</h2>
+      <p>Archival research, building survey, condition mapping, heritage assessment, spatial analysis, technical drawing, and architectural visualisation.</p>
+      <p>AutoCAD, Revit, SketchUp, Rhino, Grasshopper, GIS, V-Ray, and Lumion.</p>
+    </section>
+
+    <section aria-labelledby="community-title">
+      <h2 id="community-title">Community work</h2>
+      <p>Guided visitors at Makli Necropolis and prepared outreach material to help rural students find scholarships and educational opportunities.</p>
+    </section>
+  </main>
+</body>
+</html>

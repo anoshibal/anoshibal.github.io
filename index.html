@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="The architecture portfolio of Anosha Arbab Memon, with work in heritage conservation, adaptive reuse, and urban design.">
+  <meta property="og:title" content="Anosha Arbab Memon | Architecture Portfolio">
+  <meta property="og:description" content="Selected work in heritage conservation, adaptive reuse, and urban design.">
+  <title>Anosha Arbab Memon | Architecture Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="research.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="Anosha Arbab Memon, home">
+        <span class="wordmark-mark" aria-hidden="true">AAM</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Architecture portfolio</p>
+        <h1 class="hero-title" id="hero-title">Anosha<br>Arbab Memon</h1>
+        <p class="hero-description">Architect working across heritage conservation, adaptive reuse, and urban design.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="cv.html">View CV <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="Anosha-Arbab-Memon-Portfolio.pdf" download>Download portfolio PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="projects--sanatorium-church--cover.jpg" alt="Proposed quiet room with tall windows and cushions inside a former church" fetchpriority="high" decoding="async">
+        <figcaption><a class="hero-project" href="#project-sanatorium-church" aria-haspopup="dialog">Health &amp; Nature Pavilion <span aria-hidden="true">↗</span></a><span>Alessandria, Italy</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="section shell work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="work-title">Selected work</h2>
+        </div>
+        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects" hidden></div>
+      </div>
+      <p class="visually-hidden" id="project-count" role="status" aria-live="polite"></p>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript><p>Enable JavaScript to view the project collection.</p></noscript>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="about-copy">
+          <h2 class="section-title" id="about-title">About</h2>
+          <p>I’m Anosha Arbab Memon, an architect based in Torino, Italy. I work with existing buildings and public spaces, using archival research, site surveys, and drawings to understand how they’ve changed and what they can support today.</p>
+          <figure class="about-portrait">
+            <img src="anosha-arbab-memon.webp" alt="Portrait of Anosha Arbab Memon" width="256" height="256" loading="lazy" decoding="async">
+          </figure>
+          <p>My experience ranges from school renovation across 12 districts in Sindh to heritage documentation in Karachi and at Sehwan Fort. As a guide at Makli Necropolis, I learned to explain the history of a place to people encountering it for the first time.</p>
+          <a class="button button-quiet" href="cv.html">View experience and education <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="about-details">
+          <div class="detail-group">
+            <h3>Education</h3>
+            <p>Erasmus Mundus Joint Master in Architectural and Urban Contemporary Heritage, 2024–2026</p>
+            <p>Bachelor of Architecture, Mehran University of Engineering and Technology, 2018–2023</p>
+          </div>
+          <div class="detail-group">
+            <h3>Methods</h3>
+            <p>Archival research, building survey, condition mapping, adaptive reuse, and environmental analysis</p>
+          </div>
+          <div class="detail-group">
+            <h3>Tools</h3>
+            <p>AutoCAD, Revit, SketchUp, Rhino, Grasshopper, and GIS</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div>
+          <h2 class="section-title" id="contact-title">Get in touch</h2>
+          <p class="section-intro">For architecture, conservation, and research opportunities.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button button-primary" href="mailto:anoshaiqbal216@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>© Anosha Arbab Memon</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <p class="eyebrow" id="dialog-category"></p>
+      <button class="dialog-close" id="dialog-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <article class="dialog-content" id="dialog-content"></article>
+  </dialog>
+</body>
+</html>
