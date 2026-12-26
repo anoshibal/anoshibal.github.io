@@ -3,12 +3,14 @@ window.portfolioProjects = [
     "slug": "fiverr-visualization",
     "title": "Architectural Visualization",
     "category": "Fiverr",
-    "description": "A Fiverr rendering set showing a pool courtyard in daylight and after dark, alongside an interior bar visualization.",
+    "freelance": true,
+    "description": "A Fiverr client project to visualize a pool courtyard and an interior bar.",
     "cover": {
       "src": "projects--fiverr-visualization--courtyard-elevation.webp",
       "alt": "Glazed courtyard façade with a pool, circular fountain and illuminated steps",
       "caption": "Courtyard and façade in daylight"
     },
+    "summary": "The client needed images that could communicate the courtyard and bar design. I produced 3D views of the courtyard in daylight and after dark so the client could compare how the façade, pool, and fountain read in different lighting. I also rendered the bar interior to show how the timber ceiling, pendant lights, and tiled counter work together.",
     "sections": [],
     "gallery": [
       {
@@ -52,6 +54,62 @@ window.portfolioProjects = [
         "caption": "Interior bar visualization"
       }
     ]
+  },
+  {
+    "slug": "cv-video",
+    "title": "CV Video",
+    "category": "Video sample",
+    "freelance": true,
+    "description": "A self-produced CV sample introducing my architecture education, fieldwork, and design skills.",
+    "cover": {
+      "src": "videos--cv-video.webp",
+      "alt": "CV video title frame with Anosha Arbab Memon’s portrait"
+    },
+    "video": {
+      "src": "videos--cv-video.mp4",
+      "poster": "videos--cv-video.webp",
+      "label": "CV Video, 22 seconds, silent"
+    },
+    "related": [
+      {
+        "href": "cv.html",
+        "label": "Read the full CV"
+      }
+    ],
+    "sections": [],
+    "gallery": []
+  },
+  {
+    "slug": "portfolio-video",
+    "title": "Portfolio Video",
+    "category": "Video sample",
+    "freelance": true,
+    "description": "A self-produced architecture reel featuring Chiesa di Ignazio Gardella, Osi–Ghia, and the Thatta hotel proposal.",
+    "cover": {
+      "src": "videos--portfolio-video.webp",
+      "alt": "Portfolio video title frame next to the Sanatorium Church pavilion rendering"
+    },
+    "video": {
+      "src": "videos--portfolio-video.mp4",
+      "poster": "videos--portfolio-video.webp",
+      "label": "Portfolio Video, 24 seconds, silent"
+    },
+    "related": [
+      {
+        "href": "#project-sanatorium-church",
+        "label": "Chiesa di Ignazio Gardella"
+      },
+      {
+        "href": "#project-osi",
+        "label": "Youth-Centric Urban Regeneration"
+      },
+      {
+        "href": "#project-thatta",
+        "label": "Traditional Expression on Contemporary Hotel Building at Thatta"
+      }
+    ],
+    "sections": [],
+    "gallery": []
   },
   {
     "slug": "lingotto",

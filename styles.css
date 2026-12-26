@@ -496,6 +496,23 @@ img {
 .thesis-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .thesis-grid .project-media { background-color: var(--stone); }
 
+.freelance { border-top: 1px solid var(--rule); }
+
+.project-video {
+  display: block;
+  width: 100%;
+  margin-block: 24px;
+  aspect-ratio: 16 / 9;
+  background: var(--deep);
+}
+
+.project-related {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.25rem;
+  color: var(--terracotta);
+}
+
 .project-body {
   position: relative;
   min-height: 137px;
@@ -794,7 +811,7 @@ img {
   border: 0;
 }
 
-.dialog-section p, .dialog-section ul {
+.dialog-summary, .dialog-section p, .dialog-section ul {
   max-width: 69ch;
   margin-top: 8px;
   color: var(--muted);

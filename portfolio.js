@@ -1,7 +1,8 @@
 const projects = [...(window.portfolioProjects ?? []), ...(window.portfolioResearch ?? [])];
 const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
-const workProjects = projects.filter((project) => !project.thesis);
+const workProjects = projects.filter((project) => !project.thesis && !project.freelance);
 const grid = document.querySelector('#project-grid');
+const freelanceGrid = document.querySelector('#freelance-grid');
 const thesisGrid = document.querySelector('#thesis-grid');
 const filters = document.querySelector('#project-filters');
 const status = document.querySelector('#project-count');
@@ -102,6 +103,7 @@ function filterProjects(category) {
 
 function buildProjectIndex() {
   grid.append(...workProjects.map(projectCard));
+  freelanceGrid.append(...projects.filter((project) => project.freelance).map(projectCard));
   thesisGrid.append(...projects.filter((project) => project.thesis).map(projectCard));
   if (workProjects.length < 2) return;
 
@@ -129,14 +131,39 @@ function renderProject(project) {
     details.append(detail);
   }
 
-  dialogContent.replaceChildren(heading, node('p', 'dialog-lead', project.description), details);
-  if (project.cover) dialogContent.append(fillFigure(node('figure', 'dialog-media'), project.cover, 'eager'));
+  dialogContent.replaceChildren(heading, node('p', 'dialog-lead', project.description));
+  if (details.children.length) dialogContent.append(details);
+  if (project.summary) dialogContent.append(node('p', 'dialog-summary', project.summary));
+  if (project.video) {
+    const video = node('video', 'project-video');
+    video.src = project.video.src;
+    video.poster = project.video.poster;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-label', project.video.label);
+    dialogContent.append(video);
+  } else if (project.cover) {
+    dialogContent.append(fillFigure(node('figure', 'dialog-media'), project.cover, 'eager'));
+  }
 
   for (const section of project.sections) {
     const block = node('section', 'dialog-section');
     if (section.heading) block.append(node('h3', '', section.heading));
     block.append(...section.paragraphs.map((paragraph) => node('p', '', paragraph)));
     dialogContent.append(block);
+  }
+
+  if (project.related?.length) {
+    const related = node('ul', 'project-related');
+    for (const item of project.related) {
+      const link = node('a', '', item.label);
+      link.href = item.href;
+      const entry = node('li');
+      entry.append(link);
+      related.append(entry);
+    }
+    dialogContent.append(related);
   }
 
   if (project.documents?.length) {
@@ -168,6 +195,7 @@ function renderProject(project) {
 function syncProject() {
   const hash = window.location.hash;
   const project = hash.startsWith('#project-') ? projectBySlug.get(hash.slice(9)) : null;
+  if (project?.slug !== activeProject) dialogContent.querySelector('video')?.pause();
   if (!project) {
     activeProject = null;
     if (dialog.open) dialog.close();
@@ -185,7 +213,8 @@ function syncProject() {
 
 function closeProject() {
   if (!activeProject) return;
-  const section = projectBySlug.get(activeProject)?.thesis ? '#thesis' : '#work';
+  const project = projectBySlug.get(activeProject);
+  const section = project.thesis ? '#thesis' : project.freelance ? '#freelance' : '#work';
   if (history.state?.portfolioProject === activeProject) {
     history.back();
     return;
