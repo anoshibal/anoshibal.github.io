@@ -9,8 +9,8 @@
   <style>
     .cv { max-width: 860px; padding-block: clamp(32px, 7vw, 88px); }
     .cv-header { padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
-    .cv h1 { font: 400 clamp(2.65rem, 7vw, 5rem)/1.02 var(--serif); margin: .2em 0; }
-    .cv h2 { font: 400 2.25rem/1.1 var(--serif); margin-bottom: 18px; }
+    .cv h1 { font: 430 clamp(2rem, 5.2vw, 4rem)/1.12 var(--display); margin: .2em 0; }
+    .cv h2 { font: 430 clamp(1.45rem, 4vw, 2rem)/1.2 var(--display); margin-bottom: 18px; }
     .cv section { padding-block: 27px; border-bottom: 1px solid var(--rule); }
     .cv article + article { margin-top: 21px; }
     .cv h3 { font-size: 1rem; line-height: 1.4; }
@@ -18,6 +18,7 @@
     .cv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     @media print {
       @page { margin: 15mm; }
+      :root { color-scheme: light; --muted: #56514d; --rule: #cec6be; --terracotta: #923d26; }
       body { background: white; color: black; font-size: 10pt; }
       .cv { width: 100%; padding: 0; }
       .cv h1 { font-size: 32pt; }

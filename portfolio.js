@@ -21,7 +21,7 @@ function node(tag, className = '', text = '') {
 }
 
 function icon(text, className = '') {
-  const element = node('span', className, text);
+  const element = node('span', className, `${text}\uFE0E`);
   element.setAttribute('aria-hidden', 'true');
   return element;
 }
@@ -37,7 +37,13 @@ function image(asset, loading = 'lazy') {
 }
 
 function fillFigure(figure, asset, loading) {
-  figure.append(image(asset, loading));
+  const fullSize = node('a');
+  fullSize.href = asset.src;
+  fullSize.target = '_blank';
+  fullSize.rel = 'noopener';
+  fullSize.setAttribute('aria-label', `Open full-size image: ${asset.alt}`);
+  fullSize.append(image(asset, loading));
+  figure.append(fullSize);
   if (asset.caption) {
     const caption = node('figcaption', '', asset.caption);
     if (asset.source) {
@@ -61,12 +67,10 @@ function projectCard(project) {
   link.setAttribute('aria-haspopup', 'dialog');
   link.setAttribute('aria-labelledby', `card-${project.slug}`);
 
-  const media = node('div', 'project-media');
   if (project.cover) {
+    const media = node('div', 'project-media');
     media.append(image(project.cover, 'lazy'));
-  } else {
-    media.append(node('div', 'media-fallback'));
-    media.setAttribute('aria-hidden', 'true');
+    link.append(media);
   }
 
   const body = node('div', 'project-body');
@@ -79,7 +83,7 @@ function projectCard(project) {
     icon('↗', 'project-arrow'),
   );
 
-  link.append(media, body);
+  link.append(body);
   card.append(link);
   return card;
 }
@@ -154,13 +158,6 @@ function renderProject(project) {
     const figures = node('div', 'dialog-gallery');
     for (const asset of project.gallery) {
       const figure = fillFigure(node('figure', asset.sheet ? 'full-sheet' : ''), asset);
-      const fullSize = node('a');
-      fullSize.href = asset.src;
-      fullSize.target = '_blank';
-      fullSize.rel = 'noopener';
-      fullSize.setAttribute('aria-label', `Open full-size image: ${asset.alt}`);
-      figure.prepend(fullSize);
-      fullSize.append(figure.querySelector('img'));
       figures.append(figure);
     }
     gallery.append(node('h3', '', 'Project drawings and images'), figures);

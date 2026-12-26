@@ -1,5 +1,59 @@
 window.portfolioProjects = [
   {
+    "slug": "fiverr-visualization",
+    "title": "Architectural Visualization",
+    "category": "Fiverr",
+    "description": "A Fiverr rendering set showing a pool courtyard in daylight and after dark, alongside an interior bar visualization.",
+    "cover": {
+      "src": "projects--fiverr-visualization--courtyard-elevation.webp",
+      "alt": "Glazed courtyard façade with a pool, circular fountain and illuminated steps",
+      "caption": "Courtyard and façade in daylight"
+    },
+    "sections": [],
+    "gallery": [
+      {
+        "src": "projects--fiverr-visualization--courtyard-elevation-at-night.webp",
+        "alt": "Courtyard façade at night with warm light behind the glazing",
+        "caption": "Courtyard and façade at night"
+      },
+      {
+        "src": "projects--fiverr-visualization--courtyard-fountain-day.webp",
+        "alt": "Circular water curtain beside outdoor seating and wall planters",
+        "caption": "Fountain and courtyard seating"
+      },
+      {
+        "src": "projects--fiverr-visualization--courtyard-fountain-dusk.webp",
+        "alt": "Circular fountain and wall planters illuminated at dusk",
+        "caption": "Fountain and courtyard seating at dusk"
+      },
+      {
+        "src": "projects--fiverr-visualization--pool-in-warm-light.webp",
+        "alt": "Pool with a wall spillway and loungers in warm light",
+        "caption": "Pool and spillway in warm light"
+      },
+      {
+        "src": "projects--fiverr-visualization--pool-at-dusk.webp",
+        "alt": "Pool and loungers at dusk with underwater and wall lighting",
+        "caption": "Pool at dusk"
+      },
+      {
+        "src": "projects--fiverr-visualization--poolside-detail-warm-light.webp",
+        "alt": "Low poolside view with warm light falling on a lounger by the glazed façade",
+        "caption": "Poolside detail in warm light"
+      },
+      {
+        "src": "projects--fiverr-visualization--poolside-detail.webp",
+        "alt": "Low poolside view of a lounger silhouetted against the interior lighting",
+        "caption": "Poolside detail after dark"
+      },
+      {
+        "src": "projects--fiverr-visualization--interior-bar.webp",
+        "alt": "Interior bar with timber ceiling slats, pendant lights and a tiled counter",
+        "caption": "Interior bar visualization"
+      }
+    ]
+  },
+  {
     "slug": "lingotto",
     "title": "Lingotto: Sounding the Future",
     "category": "Urban design",
@@ -453,29 +507,6 @@ window.portfolioProjects = [
     "gallery": []
   },
   {
-    "slug": "nizza",
-    "title": "Nizza Millefonti",
-    "category": "Urban design",
-    "location": "Torino, Italy",
-    "period": "",
-    "context": "ARURCOHE · Collaborative urban renewal study",
-    "description": "An urban renewal proposal that connects overlooked plots and corners in a dense neighbourhood through a network of small public spaces.",
-    "cover": null,
-    "sections": [
-      {
-        "paragraphs": [
-          "The proposal identifies underused corners within Nizza Millefonti as opportunities for small public spaces that fit the existing neighbourhood fabric."
-        ]
-      },
-      {
-        "paragraphs": [
-          "Shaded seating, water fountains, planting and small cafés give people places to stop and spend time outdoors. Together, the interventions form a network of everyday gathering places."
-        ]
-      }
-    ],
-    "gallery": []
-  },
-  {
     "slug": "thatta",
     "title": "Traditional Expression on Contemporary Hotel Building at Thatta",
     "category": "Architectural design",
@@ -531,93 +562,6 @@ window.portfolioProjects = [
         "alt": "Ground and First Floor Plans",
         "caption": "Ground and First Floor Plans",
         "sheet": true
-      }
-    ]
-  },
-  {
-    "slug": "culture",
-    "title": "Cultural Centre",
-    "category": "Architectural design",
-    "location": "Sindh, Pakistan",
-    "period": "",
-    "context": "B.Arch. · Architectural Design V",
-    "description": "A cultural centre proposal that uses Sindh’s architectural traditions, local materials and shared outdoor space to support craft and gathering.",
-    "cover": {
-      "src": "projects--culture--concept.jpg",
-      "alt": "Concept illustration of earthen pavilions around a shared courtyard",
-      "caption": "Concept illustration · Craft and gathering courtyard"
-    },
-    "sections": [
-      {
-        "paragraphs": [
-          "The proposal draws on Chaunro, Chapper and Kothi traditions. The design considers how local materials and low-carbon principles can inform a contemporary cultural programme."
-        ]
-      },
-      {
-        "paragraphs": [
-          "Shared space sits at the centre of the plan. The courtyard and shaded gathering areas bring cultural activities and craft into a common setting."
-        ]
-      }
-    ],
-    "gallery": []
-  },
-  {
-    "slug": "walden",
-    "title": "The Architecture of Community: Walden 7 and the Dream of an Urban Utopia",
-    "category": "Heritage conservation",
-    "location": "Sant Just Desvern, Spain",
-    "period": "2025",
-    "context": "ARURCOHE · Collaborative research on collective housing",
-    "description": "An architectural study of how Walden 7 uses modular homes, shared courtyards and circulation to support collective life in dense housing.",
-    "cover": {
-      "src": "projects--walden--shared-terrace.webp",
-      "alt": "View between the terracotta buildings of Walden 7 from a shared terrace",
-      "caption": "View from a shared terrace · Research team photograph"
-    },
-    "sections": [
-      {
-        "paragraphs": [
-          "The study traces how courtyards, shared circulation and transitions from public to private areas create opportunities for residents to meet."
-        ]
-      },
-      {
-        "paragraphs": [
-          "The research examines how the modular façade relates to individual homes and shared spaces. It also considers the maintenance demands of the original construction and the need to accommodate changing resident needs."
-        ]
-      }
-    ],
-    "gallery": []
-  },
-  {
-    "slug": "gipuzkoa",
-    "title": "Research Plan & Pattern Analysis: Gipuzkoa Plaza & Alderdi Eder Park",
-    "category": "Urban design",
-    "location": "San Sebastián, Spain",
-    "period": "2024",
-    "context": "ARURCOHE · Collaborative public-space research plan",
-    "description": "A comparative research plan for two public spaces in San Sebastián, looking at how urban growth, connections and patterns of use shape each site.",
-    "cover": {
-      "src": "projects--gipuzkoa--study-sites.webp",
-      "alt": "Aerial map locating Gipuzkoa Plaza and Alderdi Eder Park in San Sebastián",
-      "caption": "Aerial reference for the two study sites · Research plan"
-    },
-    "sections": [
-      {
-        "paragraphs": [
-          "The research situates the plaza and park within the city’s historical expansion and follows changes in their role as places for recreation and social activity."
-        ]
-      },
-      {
-        "paragraphs": [
-          "The draft proposes literature review, comparative mapping and pattern diagrams, with surveys as a possible source of public feedback. It identifies walking routes, seating and connections to nearby places as potential indicators."
-        ]
-      }
-    ],
-    "gallery": [
-      {
-        "src": "projects--gipuzkoa--research-method.webp",
-        "alt": "Flow diagram connecting literature review, research criteria, surveys, mapping and analysis",
-        "caption": "Proposed comparative research method · Research plan, page 8"
       }
     ]
   }
