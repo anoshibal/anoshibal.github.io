@@ -1,6 +1,8 @@
 const projects = [...(window.portfolioProjects ?? []), ...(window.portfolioResearch ?? [])];
 const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
+const workProjects = projects.filter((project) => !project.thesis);
 const grid = document.querySelector('#project-grid');
+const thesisGrid = document.querySelector('#thesis-grid');
 const filters = document.querySelector('#project-filters');
 const status = document.querySelector('#project-count');
 const dialog = document.querySelector('#project-dialog');
@@ -36,7 +38,17 @@ function image(asset, loading = 'lazy') {
 
 function fillFigure(figure, asset, loading) {
   figure.append(image(asset, loading));
-  if (asset.caption) figure.append(node('figcaption', '', asset.caption));
+  if (asset.caption) {
+    const caption = node('figcaption', '', asset.caption);
+    if (asset.source) {
+      const source = node('a', 'figure-source', 'Source');
+      source.href = asset.source;
+      source.target = '_blank';
+      source.rel = 'noopener';
+      caption.append(' · ', source);
+    }
+    figure.append(caption);
+  }
   return figure;
 }
 
@@ -85,10 +97,11 @@ function filterProjects(category) {
 }
 
 function buildProjectIndex() {
-  grid.append(...projects.map(projectCard));
-  if (projects.length < 2) return;
+  grid.append(...workProjects.map(projectCard));
+  thesisGrid.append(...projects.filter((project) => project.thesis).map(projectCard));
+  if (workProjects.length < 2) return;
 
-  const categories = ['All work', ...new Set(projects.map((project) => project.category))];
+  const categories = ['All work', ...new Set(workProjects.map((project) => project.category))];
   for (const category of categories) {
     const option = node('button', 'filter-button', category);
     option.type = 'button';
@@ -117,15 +130,30 @@ function renderProject(project) {
 
   for (const section of project.sections) {
     const block = node('section', 'dialog-section');
-    block.append(node('h3', '', section.heading), ...section.paragraphs.map((paragraph) => node('p', '', paragraph)));
+    if (section.heading) block.append(node('h3', '', section.heading));
+    block.append(...section.paragraphs.map((paragraph) => node('p', '', paragraph)));
     dialogContent.append(block);
+  }
+
+  if (project.documents?.length) {
+    const documents = node('div', 'project-documents');
+    documents.setAttribute('aria-label', 'Drawing sets and reports');
+    for (const report of project.documents) {
+      const link = node('a', 'button button-quiet', report.title);
+      link.href = report.src;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.append(icon('↗'));
+      documents.append(link);
+    }
+    dialogContent.append(documents);
   }
 
   if (project.gallery.length) {
     const gallery = node('section', 'dialog-section');
     const figures = node('div', 'dialog-gallery');
     for (const asset of project.gallery) {
-      const figure = fillFigure(node('figure'), asset);
+      const figure = fillFigure(node('figure', asset.sheet ? 'full-sheet' : ''), asset);
       const fullSize = node('a');
       fullSize.href = asset.src;
       fullSize.target = '_blank';
@@ -160,13 +188,14 @@ function syncProject() {
 
 function closeProject() {
   if (!activeProject) return;
+  const section = projectBySlug.get(activeProject)?.thesis ? '#thesis' : '#work';
   if (history.state?.portfolioProject === activeProject) {
     history.back();
     return;
   }
-  history.replaceState(null, '', '#work');
+  history.replaceState(null, '', section);
   syncProject();
-  document.querySelector('#work').scrollIntoView();
+  document.querySelector(section).scrollIntoView();
 }
 
 document.addEventListener('click', (event) => {
