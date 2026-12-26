@@ -2,15 +2,15 @@ window.portfolioProjects = [
   {
     "slug": "fiverr-visualization",
     "title": "Architectural Visualization",
-    "category": "Fiverr",
+    "category": "Freelance project",
     "freelance": true,
-    "description": "A Fiverr client project to visualize a pool courtyard and an interior bar.",
+    "description": "A client rendering project showing a pool courtyard in daylight and after dark.",
     "cover": {
       "src": "projects--fiverr-visualization--courtyard-elevation.webp",
       "alt": "Glazed courtyard façade with a pool, circular fountain and illuminated steps",
       "caption": "Courtyard and façade in daylight"
     },
-    "summary": "The client needed images that could communicate the courtyard and bar design. I produced 3D views of the courtyard in daylight and after dark so the client could compare how the façade, pool, and fountain read in different lighting. I also rendered the bar interior to show how the timber ceiling, pendant lights, and tiled counter work together.",
+    "summary": "The client needed views that would make the courtyard design easy to understand. I rendered the full façade to show how the pool, terrace, and fountain fit together, with closer views from beside the pool and seating. Matching daytime and evening perspectives let the client compare how the design reads under different lighting.",
     "sections": [],
     "gallery": [
       {
@@ -47,13 +47,23 @@ window.portfolioProjects = [
         "src": "projects--fiverr-visualization--poolside-detail.webp",
         "alt": "Low poolside view of a lounger silhouetted against the interior lighting",
         "caption": "Poolside detail after dark"
-      },
-      {
-        "src": "projects--fiverr-visualization--interior-bar.webp",
-        "alt": "Interior bar with timber ceiling slats, pendant lights and a tiled counter",
-        "caption": "Interior bar visualization"
       }
     ]
+  },
+  {
+    "slug": "interior-bar-visualization",
+    "title": "Interior Bar Visualization",
+    "category": "Rendering sample",
+    "freelance": true,
+    "description": "An interior rendering focused on the bar counter, its lighting, and the materials around it.",
+    "summary": "The view is framed from the seating area so the bar, ceiling slats, and pendant lights can be read together. The warm timber contrasts with the dark patterned counter, while the lit shelves draw attention to the service area.",
+    "cover": {
+      "src": "projects--fiverr-visualization--interior-bar.webp",
+      "alt": "Interior bar with timber ceiling slats, pendant lights and a tiled counter",
+      "caption": "Interior bar visualization"
+    },
+    "sections": [],
+    "gallery": []
   },
   {
     "slug": "cv-video",
@@ -119,6 +129,7 @@ window.portfolioProjects = [
     "period": "",
     "context": "Collaborative urban analysis and design study",
     "description": "An urban study of how transport, public space and street noise shape walking through Lingotto. The proposal uses planting and water to make a busy corridor more comfortable for pedestrians.",
+    "summary": "The team combined historical maps with field photographs and a map of relative noise sources. Comparing these with walking and transit routes identified where traffic was most intrusive. The street section tests how a planted buffer and a water feature could make room for a clearer pedestrian route.",
     "cover": {
       "src": "projects--lingotto--cover.jpg",
       "alt": "Lingotto mobility map with public transport routes and site photographs",
@@ -176,6 +187,7 @@ window.portfolioProjects = [
     "period": "",
     "context": "ARURCOHE · Collaborative Health & Nature Pavilion proposal",
     "description": "Health & Nature Pavilion: A Sanctuary for Well-being reuses the 1936 church of the former tuberculosis sanatorium at Borsalino Hospital as a place for reflection, therapy, and community use.",
+    "summary": "The team used a measured survey to draw the existing church, then developed a programme around the nave, apse, and landscaped grounds. The solar study tested winter and summer exposure and informed the proposed shading and envelope details.",
     "cover": {
       "src": "projects--sanatorium-church--cover.jpg",
       "alt": "Interior rendering of the proposed Health & Nature Pavilion",
@@ -299,6 +311,7 @@ window.portfolioProjects = [
     "period": "",
     "context": "ARURCOHE · Collaborative building-envelope study",
     "description": "A conservation and renovation study for the surviving façade and tower of a former tannery. The proposal combines envelope repairs with a new programme for housing, collaborative work and community use.",
+    "summary": "The team mapped façade deterioration and compared the material survey, infrared readings, and construction details. That work informed a repair strategy and a new floor-by-floor programme. The exploded model shows how the proposed levels fit behind the retained façade.",
     "cover": {
       "src": "projects--olaran--exterior-model.webp",
       "alt": "Exterior model of the Manufacturas Olaran reuse proposal",
@@ -395,6 +408,7 @@ window.portfolioProjects = [
     "period": "",
     "context": "ARURCOHE · Collaborative conservation drawing study",
     "description": "An archival photograph and the existing façade informed this study for reconstructing a missing balcony at a university building in Kaunas.",
+    "summary": "The team compared the archival photograph with the façade elevation to study the balcony’s proportions and supports. The dimensioned drawings develop the proposal across plan, section, and elevation.",
     "cover": {
       "src": "projects--balcony--cover.jpg",
       "alt": "Façade elevation showing the proposed balcony in the existing building",
@@ -428,6 +442,7 @@ window.portfolioProjects = [
     "period": "",
     "context": "ARURCOHE · Collaborative urban regeneration proposal",
     "description": "A proposal for the former Osi–Ghia factory in Torino that reconnects a railway-bound industrial site and makes room for youth recreation, workshops, and public gathering.",
+    "summary": "The proposal starts from an analysis of the rail barriers, existing entrances, and nearby walking and cycling routes. The team used that analysis to place two new crossings and arrange the skatepark and creative spaces around the existing industrial halls.",
     "cover": {
       "src": "projects--osi--board-03.webp",
       "alt": "Complete proposal board with the site axonometric, main bridge and skatepark drawings",
@@ -467,12 +482,6 @@ window.portfolioProjects = [
         "src": "projects--osi--board-02.webp",
         "alt": "Youth-Centric Urban Regeneration · Board 2",
         "caption": "Youth-Centric Urban Regeneration · Board 2",
-        "sheet": true
-      },
-      {
-        "src": "projects--osi--board-03.webp",
-        "alt": "Youth-Centric Urban Regeneration · Board 3",
-        "caption": "Youth-Centric Urban Regeneration · Board 3",
         "sheet": true
       },
       {
@@ -572,6 +581,7 @@ window.portfolioProjects = [
     "period": "2023",
     "context": "B.Arch. thesis · Heritage and contemporary hospitality",
     "description": "A hotel design that draws on Makli Necropolis and the vernacular architecture of Thatta to combine local cultural practices with contemporary hospitality.",
+    "summary": "I used site visits and case studies to identify features suited to Thatta’s climate, including shaded circulation, courtyards, and wind catchers. In the proposal, the central courtyard ties the guest rooms to spaces for artisans, cultural activities, and gatherings.",
     "cover": {
       "src": "projects--thatta--courtyard-render.webp",
       "alt": "Night rendering looking across the courtyard of the proposed hotel",

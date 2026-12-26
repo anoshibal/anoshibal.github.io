@@ -146,14 +146,14 @@ img {
 
 .wordmark-mark {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 43px;
+  height: 36px;
   flex: none;
   place-items: center;
   border: 1px solid var(--terracotta);
   color: var(--terracotta);
-  font: 400 .82rem/1 var(--display);
-  letter-spacing: -.035em;
+  font: 650 .7rem/1 var(--sans);
+  letter-spacing: .01em;
 }
 
 .site-nav, .site-nav ul {
@@ -323,25 +323,25 @@ img {
   align-self: stretch;
 }
 
-.hero-figure img, .hero-figure picture, .hero-figure .figure-fallback {
-  display: block;
+.hero-model {
+  position: relative;
+  width: min(100%, 540px);
+  margin-inline: auto;
+  aspect-ratio: 1662 / 1980;
+  overflow: clip;
+}
+
+.hero-layer {
+  position: absolute;
+  top: 4.5%;
+  inset-inline: 0;
   width: 100%;
-  aspect-ratio: 1.18;
-  background: #171310;
-  border: 1px solid var(--rule);
-  object-fit: contain;
+  height: auto;
+  transform: translateY(calc(var(--assembled-y) + var(--separation) * (1 - var(--assembly, 0))));
 }
 
-.hero-figure img {
-  object-position: center 76%;
-}
-
-.hero-figure .figure-fallback {
-  background: linear-gradient(138deg, #33271f, #171310);
-}
-
-.hero-figure.is-portrait img, .hero-figure.is-portrait picture {
-  aspect-ratio: 4 / 5;
+@media (prefers-reduced-motion: reduce) {
+  .hero-model { --assembly: 1; }
 }
 
 .hero-figure figcaption, .dialog-media figcaption, .dialog-gallery figcaption {
@@ -850,9 +850,6 @@ img {
     align-self: center;
   }
 
-  .hero-figure img, .hero-figure picture, .hero-figure .figure-fallback {
-    aspect-ratio: .95;
-  }
 }
 
 @media (max-width: 680px) {
@@ -898,9 +895,7 @@ img {
     margin-top: 23px;
   }
 
-  .hero-figure img, .hero-figure picture, .hero-figure .figure-fallback {
-    aspect-ratio: 1.22;
-  }
+  .hero-model { max-width: 420px; }
 
   .project-body {
     min-height: auto;
@@ -933,6 +928,11 @@ img {
 
   .site-nav {
     margin-top: 4px;
+    gap: 5px 12px;
+  }
+
+  .site-nav a {
+    font-size: .76rem;
   }
 
   .about-portrait {

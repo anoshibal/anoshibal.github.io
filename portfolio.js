@@ -118,6 +118,37 @@ function buildProjectIndex() {
   filterProjects('All work');
 }
 
+function bindHeroAssembly() {
+  const model = document.querySelector('.hero-model');
+  if (!model) return;
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  function draw() {
+    frame = 0;
+    if (reduceMotion.matches) {
+      model.style.removeProperty('--assembly');
+      return;
+    }
+
+    const bounds = model.getBoundingClientRect();
+    const start = Math.max(0, bounds.top + window.scrollY - window.innerHeight * .65);
+    const distance = Math.max(170, bounds.height * .58);
+    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance));
+    model.style.setProperty('--assembly', progress * progress * (3 - 2 * progress));
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  reduceMotion.addEventListener('change', schedule);
+  draw();
+}
+
 function renderProject(project) {
   categoryLabel.textContent = project.category;
   const heading = node('h2', 'dialog-heading', project.title);
@@ -246,4 +277,5 @@ dialog.addEventListener('close', () => {
 window.addEventListener('hashchange', syncProject);
 
 buildProjectIndex();
+bindHeroAssembly();
 syncProject();
