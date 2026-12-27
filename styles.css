@@ -323,25 +323,59 @@ img {
   align-self: stretch;
 }
 
-.hero-model {
-  position: relative;
-  width: min(100%, 540px);
-  margin-inline: auto;
-  aspect-ratio: 1662 / 1980;
-  overflow: clip;
+.hero-study {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  gap: clamp(8px, 1.4vw, 18px);
+  padding: clamp(10px, 1.8vw, 22px);
+  border: 1px solid var(--rule);
+  background: linear-gradient(148deg, #261c19, #121013 65%);
 }
 
-.hero-layer {
-  position: absolute;
-  top: 4.5%;
-  inset-inline: 0;
+.hero-study-card {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--deep);
+  box-shadow: 0 12px 26px #0005;
+}
+
+.hero-study-card img {
+  display: block;
   width: 100%;
-  height: auto;
-  transform: translateY(calc(var(--assembled-y) + var(--separation) * (1 - var(--assembly, 0))));
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #100e10;
+}
+
+.hero-study-card span {
+  display: block;
+  padding: 6px 9px;
+  color: var(--cream);
+  font-size: clamp(.62rem, 1.3vw, .76rem);
+  line-height: 1.3;
+}
+
+.hero-study-plan {
+  align-self: center;
+  grid-row: span 2;
+  transform: translateY(calc(16px - 32px * var(--study-progress, 0)));
+}
+
+.hero-study-plan img {
+  aspect-ratio: 3 / 4;
+  background: #e9e2d5;
+}
+
+.hero-study-model {
+  transform: translate(calc(-6px + 13px * var(--study-progress, 0)), calc(-5px + 9px * var(--study-progress, 0)));
+}
+
+.hero-study-courtyard {
+  transform: translateY(calc(17px - 21px * var(--study-progress, 0))) scale(calc(.94 + .06 * var(--study-progress, 0)));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-model { --assembly: 1; }
+  .hero-study-card { transform: none; }
 }
 
 .hero-figure figcaption, .dialog-media figcaption, .dialog-gallery figcaption {
@@ -360,6 +394,136 @@ img {
 
 .section {
   padding-block: clamp(56px, 7vw, 106px);
+}
+
+.background {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 85px);
+}
+
+.background-overview {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+}
+
+.background-overview .section-title {
+  font-size: clamp(1.7rem, 3.2vw, 2rem);
+}
+
+.background-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px 16px;
+  margin-block: 20px;
+}
+
+.background-nav a {
+  padding-block: 5px;
+  color: var(--muted);
+  font-size: .88rem;
+  text-decoration: none;
+}
+
+.background-nav a:hover, .background-details a {
+  color: var(--terracotta);
+}
+
+.background-block {
+  padding-block: clamp(28px, 4vw, 50px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.background-block:first-child {
+  padding-top: 0;
+}
+
+.background-block h3 {
+  margin: 0 0 22px;
+  font: 430 clamp(1.25rem, 3vw, 2rem)/1.2 var(--display);
+}
+
+.background-block p:not(.eyebrow), .background-block dd, .background-awards {
+  max-width: 67ch;
+  color: var(--muted);
+}
+
+.background-block .eyebrow + p {
+  margin-top: 12px;
+}
+
+.background-timeline, .background-list, .background-awards {
+  margin: 0;
+}
+
+.background-timeline {
+  list-style: none;
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: 20px;
+}
+
+.background-timeline li {
+  position: relative;
+}
+
+.background-timeline li + li {
+  margin-top: 25px;
+}
+
+.background-timeline li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -24px;
+  top: .55rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+
+.background-timeline h4, .background-list dt {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 3px 0;
+}
+
+.background-date, .background-organization {
+  font-size: .85rem;
+}
+
+.background-organization + p {
+  margin-top: 6px;
+}
+
+.background-list {
+  display: grid;
+  gap: 16px;
+}
+
+.background-awards {
+  padding-inline-start: 1.25em;
+}
+
+.background-awards li + li {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .background {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .background-overview {
+    position: static;
+  }
+
+  .background-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 
 .section-head {
@@ -895,7 +1059,6 @@ img {
     margin-top: 23px;
   }
 
-  .hero-model { max-width: 420px; }
 
   .project-body {
     min-height: auto;

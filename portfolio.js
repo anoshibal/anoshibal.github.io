@@ -118,9 +118,9 @@ function buildProjectIndex() {
   filterProjects('All work');
 }
 
-function bindHeroAssembly() {
-  const model = document.querySelector('.hero-model');
-  if (!model) return;
+function bindHeroStudy() {
+  const study = document.querySelector('.hero-study');
+  if (!study) return;
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
@@ -128,15 +128,15 @@ function bindHeroAssembly() {
   function draw() {
     frame = 0;
     if (reduceMotion.matches) {
-      model.style.removeProperty('--assembly');
+      study.style.removeProperty('--study-progress');
       return;
     }
 
-    const bounds = model.getBoundingClientRect();
+    const bounds = study.getBoundingClientRect();
     const start = Math.max(0, bounds.top + window.scrollY - window.innerHeight * .65);
-    const distance = Math.max(170, bounds.height * .58);
+    const distance = Math.max(145, bounds.height * .65);
     const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance));
-    model.style.setProperty('--assembly', progress * progress * (3 - 2 * progress));
+    study.style.setProperty('--study-progress', progress * progress * (3 - 2 * progress));
   }
 
   function schedule() {
@@ -256,7 +256,7 @@ function closeProject() {
 }
 
 document.addEventListener('click', (event) => {
-  const link = event.target.closest('.project-link, .hero-project');
+  const link = event.target.closest('a[aria-haspopup="dialog"]');
   if (!link || !projectBySlug.has(link.hash.slice(9))) return;
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -277,5 +277,5 @@ dialog.addEventListener('close', () => {
 window.addEventListener('hashchange', syncProject);
 
 buildProjectIndex();
-bindHeroAssembly();
+bindHeroStudy();
 syncProject();
