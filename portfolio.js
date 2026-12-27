@@ -165,6 +165,14 @@ function renderProject(project) {
 
   dialogContent.replaceChildren(heading, node('p', 'dialog-lead', project.description));
   if (details.children.length) dialogContent.append(details);
+  if (project.website) {
+    const website = node('a', 'button button-quiet dialog-section', 'Open thesis website');
+    website.href = project.website;
+    website.target = '_blank';
+    website.rel = 'noopener';
+    website.append(icon('↗'));
+    dialogContent.append(website);
+  }
   if (project.summary) dialogContent.append(node('p', 'dialog-summary', project.summary));
   if (project.video) {
     const video = node('video', 'project-video');

@@ -66,30 +66,6 @@ window.portfolioProjects = [
     "gallery": []
   },
   {
-    "slug": "cv-video",
-    "title": "CV Video",
-    "category": "Video sample",
-    "freelance": true,
-    "description": "A self-produced CV sample introducing my architecture education, fieldwork, and design skills.",
-    "cover": {
-      "src": "videos--cv-video.webp",
-      "alt": "CV video title frame with Anosha Arbab Memon’s portrait"
-    },
-    "video": {
-      "src": "videos--cv-video.mp4",
-      "poster": "videos--cv-video.webp",
-      "label": "CV Video, 22 seconds, silent"
-    },
-    "related": [
-      {
-        "href": "cv.html",
-        "label": "Read the full CV"
-      }
-    ],
-    "sections": [],
-    "gallery": []
-  },
-  {
     "slug": "portfolio-video",
     "title": "Portfolio Video",
     "category": "Video sample",
@@ -293,12 +269,6 @@ window.portfolioProjects = [
         "src": "projects--sanatorium-church--solar-exposure-summary.webp",
         "alt": "Solar Exposure Summary for South Façade",
         "caption": "Solar Exposure Summary for South Façade",
-        "sheet": true
-      },
-      {
-        "src": "projects--sanatorium-church--existing-rear-elevation-and-wall-sections.webp",
-        "alt": "Existing Rear Elevation and Wall Sections",
-        "caption": "Existing Rear Elevation and Wall Sections",
         "sheet": true
       }
     ]
@@ -536,13 +506,14 @@ window.portfolioProjects = [
   },
   {
     "slug": "karachi",
-    "title": "Decolonizing the City: Karachi’s Urban Growth, Colonial Legacy, and Post-Independence Transformation",
+    "title": "Reclaiming Karachi’s 20th-Century Urban Heritage: From Legal Gaps to Strategies for Inclusive Conservation",
     "category": "Master’s thesis",
     "thesis": true,
     "location": "Karachi, Pakistan",
-    "period": "2025",
-    "context": "Master’s thesis proposal · Karachi’s urban transformation",
-    "description": "The dissertation proposal traces the relationship between colonial planning and the growth of Karachi after 1947. It asks which spatial divisions persisted, how architecture expressed new ideas of progress, and what happens when twentieth-century buildings fall outside familiar ideas of heritage.",
+    "period": "2025–2026",
+    "context": "Erasmus Mundus Joint Master in Architectural and Urban Contemporary Heritage",
+    "description": "My master’s thesis examines why Karachi’s twentieth-century buildings and neighbourhoods are overlooked by heritage protection. It connects the city’s planning history with what I found on the ground and proposes a toolkit for documenting and caring for its modern and living heritage.",
+    "website": "https://heritgae-site.vercel.app/",
     "cover": {
       "src": "projects--karachi--civil-lines-frere-hall.webp",
       "alt": "Frere Hall, Civil Lines, Karachi · Public-domain site reference photograph",
@@ -551,27 +522,48 @@ window.portfolioProjects = [
     },
     "sections": [
       {
-        "heading": "Summary",
+        "heading": "Research question and scope",
         "paragraphs": [
-          "Saddar and Civil Lines provide points of comparison for the colonial city, while Korangi and the Pakistan Employees Cooperative Housing Society provide lenses on post-independence growth. The study compares planning decisions, neighbourhood form, and the way places were designed and used on either side of independence.",
-          "One question is whether new districts and modern architecture changed inherited assumptions about urban space or carried them forward in a different form. The proposal examines modernism as an expression of progress and asks how imported architectural models interacted with local identity."
+          "The project began with a question about decolonization. How much did Karachi’s planning change after 1947, and which divisions carried into the independent city? I compared Saddar and Civil Lines, shaped under colonial rule, with the post-independence housing of PECHS and Korangi. The 1952 Greater Karachi Master Plan helped trace where new planning approaches continued to separate administrative, residential, and working-class areas.",
+          "The inquiry widened to ask what survives from both periods and how it is valued. Its focus includes Art Deco buildings, modern apartments, cinemas, public buildings, and the streets and everyday spaces that hold their collective memory."
         ]
       },
       {
-        "heading": "Research Questions",
+        "heading": "How I carried out the research",
         "paragraphs": [
-          "How did colonial planning shape Karachi before 1947? What changed after independence, and what remained? How do inherited ideas continue to affect the design and use of urban space?",
-          "The proposal also considers the vulnerability of modern buildings that are no longer regarded as new but are often overlooked in heritage discussions. Karachi offers a way to ask how cities can recognise recent architectural history while responding to contemporary needs."
+          "I combined archival research and historical map comparison with field documentation, heritage walks, interviews, and questionnaires. The research used building and neighbourhood inventories to relate architectural features, condition, current uses, and historic change to what residents and professionals described.",
+          "I compared the heritage and planning provisions reviewed in the thesis with what could be documented on site. The study drew on UNESCO’s Historic Urban Landscape approach and the Cape Town Document on Modern Heritage to assess buildings in relation to their streets, uses, communities, and social value."
         ]
       },
       {
-        "heading": "Reclaiming Karachi’s 20th-Century Urban Heritage: From Legal Gaps to Inclusive Conservation Strategies",
+        "heading": "What the case studies show",
         "paragraphs": [
-          "A later outline focuses the research on heritage protection. It proposes comparing Sindh’s heritage legislation and local building regulations with site documentation and interviews, then using that comparison to develop conservation guidance for twentieth-century urban heritage. This describes the research plan and its intended output."
+          "The thesis identifies a gap between listing individual buildings and caring for the wider places that give them meaning. The Bhatia Bhawan case shows what is lost when the street façade survives but the interior is removed. The Jail Quarter material examines the pressure to convert older buildings to commercial uses, while the modern housing studies consider what is lost when buildings are replaced one plot at a time.",
+          "Everyday adaptation is part of the evidence. Changes made to keep a building in use can sustain its place in a neighbourhood. The research considers which adaptations retain its significance and which erase the fabric or uses that made it valuable."
+        ]
+      },
+      {
+        "heading": "Conservation toolkit and prototype",
+        "paragraphs": [
+          "The thesis proposes an inventory for identifying and documenting twentieth-century heritage, area-based conservation for building groups and streets, and ways to involve communities in judging what has value. It also examines tools such as transferable development rights that could give owners an economic reason to retain significant buildings.",
+          "I developed a companion website prototype to explore how heritage records and locations could be collected and shared digitally. The site illustrates how a public-facing tool could support the documentation and participation proposed in the thesis."
         ]
       }
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "src": "projects--karachi--karachi-tramway-map.webp",
+        "alt": "Historical Karachi tramway map alongside a panel listing earlier names of the city",
+        "caption": "Historical tramway map and city-name panel · Research presentation",
+        "sheet": true
+      },
+      {
+        "src": "projects--karachi--bhatia-bhawan-case.webp",
+        "alt": "Two photographs showing the street façade and exposed interior of Bhatia Bhawan",
+        "caption": "Bhatia Bhawan case evidence · Research presentation",
+        "sheet": true
+      }
+    ]
   },
   {
     "slug": "thatta",
