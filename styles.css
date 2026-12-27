@@ -194,12 +194,21 @@ img {
 }
 
 .hero-band {
-  background: radial-gradient(ellipse at 75% 52%, #2d211b 0%, var(--deep) 72%);
+  background: radial-gradient(ellipse at 69% 63%, #231915 0%, var(--deep) 72%);
   color: var(--ink);
 }
 
 .hero-band .button-quiet { border-color: #ffffff63; color: var(--ink); }
 .hero-band .button-quiet:hover { background: #ffffff1a; }
+
+.hero-enter {
+  min-height: 42px;
+  padding-inline: 21px;
+  border-radius: 999px;
+  font-size: .73rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
 
 .hero {
   display: grid;
@@ -250,6 +259,7 @@ img {
   letter-spacing: -.067em;
   line-height: 1.14;
   overflow-wrap: break-word;
+  text-transform: uppercase;
 }
 
 .hero-title em {
@@ -259,6 +269,14 @@ img {
 
 .hero-title span {
   display: block;
+}
+
+.hero-tagline {
+  margin-top: 16px;
+  color: var(--terracotta);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .hero-description {
@@ -324,11 +342,24 @@ img {
 }
 
 .hero-model {
+  --assembly-growth: .22;
   position: relative;
   width: min(100%, 540px);
   margin-inline: auto;
   aspect-ratio: 1662 / 1980;
   overflow: clip;
+}
+
+.hero-model-layers {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-4.4%) scale(calc(1 + var(--assembly-growth) * var(--assembly, 0)));
+  transform-origin: 54% 50%;
+}
+
+@media (min-width: 761px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .hero-band .hero { position: sticky; top: 0; }
+  .hero-scroll-track { height: 580px; }
 }
 
 .hero-layer {
@@ -342,6 +373,7 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-model { --assembly: 1; }
+  .hero-model-layers { transform: translateX(-4.4%); }
 }
 
 .hero-figure figcaption, .dialog-media figcaption, .dialog-gallery figcaption {
@@ -723,25 +755,44 @@ img {
 }
 
 .about-copy {
-  display: flow-root;
+  min-width: 0;
 }
 
 .about-portrait {
-  float: left;
-  width: 132px;
-  max-width: 100%;
-  margin: 20px 20px 10px 0;
+  display: grid;
+  justify-items: center;
+  padding: clamp(24px, 5vw, 56px) 20px 24px;
+  border: 1px solid var(--rule);
+  background: radial-gradient(ellipse at 50% 40%, #38241d, var(--stone) 72%);
+  text-align: center;
 }
 
 .about-portrait img {
+  width: min(74%, 290px);
   aspect-ratio: 1;
   background: var(--deep);
+  border-radius: 50%;
   object-fit: cover;
   object-position: center 42%;
 }
 
-.about-copy .button {
-  margin-top: 20px;
+.about-portrait figcaption {
+  margin-top: 16px;
+  font-size: .8rem;
+  letter-spacing: .08em;
+}
+
+.about-portrait figcaption span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 20px 26px;
 }
 
 .about-details {
@@ -1004,29 +1055,9 @@ img {
     border-color: transparent;
   }
 
-  .hero, .section-head, .work .section-head, .about-grid, .contact-grid, .project-grid {
+  .section-head, .work .section-head, .about-grid, .contact-grid, .project-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .hero-content {
-    padding-block: 0;
-  }
-
-  .hero-title {
-    margin-top: 15px;
-    font-size: clamp(1.82rem, 8.6vw, 3.6rem);
-  }
-
-  .hero-description {
-    margin-top: 17px;
-  }
-
-  .hero-actions {
-    margin-top: 23px;
-  }
-
-
-  .hero-model { max-width: 420px; }
 
   .project-body {
     min-height: auto;
@@ -1052,6 +1083,40 @@ img {
   }
 }
 
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: clamp(44px, 8vw, 60px) 30px;
+  }
+
+  .hero-content {
+    padding-block: 0;
+    text-align: center;
+  }
+
+  .hero-content .eyebrow, .hero-actions { justify-content: center; }
+
+  .hero-title {
+    margin-top: 15px;
+    font-size: clamp(1.62rem, 7.3vw, 3.6rem);
+  }
+
+  .hero-description {
+    margin-top: 17px;
+    margin-inline: auto;
+    font-size: .88rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    margin-top: 23px;
+  }
+
+
+  .hero-model { --assembly-growth: .15; max-width: 335px; }
+}
+
 @media (max-width: 440px) {
   .header-inner {
     display: block;
@@ -1059,17 +1124,12 @@ img {
 
   .site-nav {
     margin-top: 4px;
-    gap: 5px 12px;
+    gap: 4px 8px;
   }
 
   .site-nav a {
-    font-size: .76rem;
-  }
-
-  .about-portrait {
-    width: 120px;
-    float: none;
-    margin-bottom: 0;
+    min-height: 36px;
+    font-size: .73rem;
   }
 
   .dialog-gallery {

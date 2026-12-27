@@ -122,6 +122,8 @@ function bindHeroAssembly() {
   const model = document.querySelector('.hero-model');
   if (!model) return;
 
+  const hero = model.closest('.hero-band');
+  const track = hero.querySelector('.hero-scroll-track');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
 
@@ -132,10 +134,9 @@ function bindHeroAssembly() {
       return;
     }
 
-    const bounds = model.getBoundingClientRect();
-    const start = Math.max(0, bounds.top + window.scrollY - window.innerHeight * .65);
-    const distance = Math.max(170, bounds.height * .58);
-    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance));
+    const distance = track.offsetHeight || 580;
+    const travel = -hero.getBoundingClientRect().top / distance;
+    const progress = Math.min(1, Math.max(0, (travel - .06) / .76));
     model.style.setProperty('--assembly', progress * progress * (3 - 2 * progress));
   }
 
