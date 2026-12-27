@@ -323,59 +323,25 @@ img {
   align-self: stretch;
 }
 
-.hero-study {
-  display: grid;
-  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
-  gap: clamp(8px, 1.4vw, 18px);
-  padding: clamp(10px, 1.8vw, 22px);
-  border: 1px solid var(--rule);
-  background: linear-gradient(148deg, #261c19, #121013 65%);
+.hero-model {
+  position: relative;
+  width: min(100%, 540px);
+  margin-inline: auto;
+  aspect-ratio: 1662 / 1980;
+  overflow: clip;
 }
 
-.hero-study-card {
-  min-width: 0;
-  border: 1px solid var(--rule);
-  background: var(--deep);
-  box-shadow: 0 12px 26px #0005;
-}
-
-.hero-study-card img {
-  display: block;
+.hero-layer {
+  position: absolute;
+  top: 4.5%;
+  inset-inline: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  background: #100e10;
-}
-
-.hero-study-card span {
-  display: block;
-  padding: 6px 9px;
-  color: var(--cream);
-  font-size: clamp(.62rem, 1.3vw, .76rem);
-  line-height: 1.3;
-}
-
-.hero-study-plan {
-  align-self: center;
-  grid-row: span 2;
-  transform: translateY(calc(16px - 32px * var(--study-progress, 0)));
-}
-
-.hero-study-plan img {
-  aspect-ratio: 3 / 4;
-  background: #e9e2d5;
-}
-
-.hero-study-model {
-  transform: translate(calc(-6px + 13px * var(--study-progress, 0)), calc(-5px + 9px * var(--study-progress, 0)));
-}
-
-.hero-study-courtyard {
-  transform: translateY(calc(17px - 21px * var(--study-progress, 0))) scale(calc(.94 + .06 * var(--study-progress, 0)));
+  height: auto;
+  transform: translateY(calc(var(--assembled-y) + var(--separation) * (1 - var(--assembly, 0))));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-study-card { transform: none; }
+  .hero-model { --assembly: 1; }
 }
 
 .hero-figure figcaption, .dialog-media figcaption, .dialog-gallery figcaption {
@@ -1059,6 +1025,8 @@ img {
     margin-top: 23px;
   }
 
+
+  .hero-model { max-width: 420px; }
 
   .project-body {
     min-height: auto;
